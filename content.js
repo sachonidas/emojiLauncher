@@ -152,7 +152,6 @@ class MeetEmojiLauncher {
     this.isTargeting = false;
     document.body.classList.remove('targeting-mode');
     
-    // Remover event listeners
     const participants = this.getParticipants();
     participants.forEach(participant => {
       participant.removeEventListener('click', this.handleParticipantClick.bind(this));
@@ -189,7 +188,6 @@ class MeetEmojiLauncher {
   }
   
   launchEmoji(targetElement) {
-    // Obtener posiciones
     const sourceRect = this.getMyVideoPosition();
     const targetRect = targetElement.getBoundingClientRect();
     
@@ -198,23 +196,19 @@ class MeetEmojiLauncher {
       return;
     }
     
-    // Crear emoji volador
     const flyingEmoji = document.createElement('div');
     flyingEmoji.className = 'flying-emoji';
     flyingEmoji.textContent = this.selectedEmoji;
     
-    // Posición inicial (tu video)
     flyingEmoji.style.left = `${sourceRect.left + sourceRect.width / 2}px`;
     flyingEmoji.style.top = `${sourceRect.top + sourceRect.height / 2}px`;
     
-    // Calcular trayectoria
     const deltaX = (targetRect.left + targetRect.width / 2) - (sourceRect.left + sourceRect.width / 2);
     const deltaY = (targetRect.top + targetRect.height / 2) - (sourceRect.top + sourceRect.height / 2);
     
     flyingEmoji.style.setProperty('--deltaX', `${deltaX}px`);
     flyingEmoji.style.setProperty('--deltaY', `${deltaY}px`);
     
-    // Actualizar animación con valores calculados
     const keyframes = `
       @keyframes flyToTarget {
         0% {
@@ -254,10 +248,9 @@ class MeetEmojiLauncher {
   }
   
   getMyVideoPosition() {
-    // Buscar tu propio video (típicamente tiene clases específicas)
     const selectors = [
       '[data-self-video="true"]',
-      '.yAWNEb', // Selector común para video propio en Meet
+      '.yAWNEb', 
       '.org-joinee-video-container[data-self]',
       '[aria-label*="tú"]',
       '[aria-label*="you"]'
@@ -290,11 +283,8 @@ class MeetEmojiLauncher {
   }
 }
 
-// Inicializar cuando la página esté lista
 if (window.location.hostname === 'meet.google.com') {
-  // Esperar a que Meet cargue completamente
   const observer = new MutationObserver((mutations, obs) => {
-    // Buscar indicadores de que Meet está cargado
     if (document.querySelector('[data-participant-id]') || 
         document.querySelector('[jsname="A5il2e"]') ||
         document.querySelector('video')) {
